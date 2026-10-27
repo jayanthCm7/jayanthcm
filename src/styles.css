@@ -274,7 +274,7 @@
 
 /* ---------- Surfaces ---------- */
 @utility glass {
-  background: color-mix(in oklab, var(--background) 72%, transparent);
+  background: color-mix(in oklab, var(--background) 84%, transparent);
   backdrop-filter: saturate(180%) blur(18px);
   -webkit-backdrop-filter: saturate(180%) blur(18px);
 }
@@ -360,6 +360,11 @@
 @utility hairline-x {
   background-image: linear-gradient(90deg, transparent, var(--border), transparent);
   height: 1px;
+}
+
+/* Arch frame: semicircular top, soft bottom corners (4:5 box) */
+@utility arch {
+  border-radius: 50% 50% 2.25rem 2.25rem / 40% 40% 2.25rem 2.25rem;
 }
 
 /* Animated conic ring around the portrait */

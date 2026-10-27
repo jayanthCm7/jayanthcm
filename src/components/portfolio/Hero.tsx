@@ -111,11 +111,11 @@ function Portrait() {
   return (
     <div className="relative mx-auto w-full max-w-[400px]">
       {/* pulsing halo */}
-      <div className="absolute inset-[6%] animate-pulse-ring rounded-t-full rounded-b-[2.5rem] border border-brand/40" aria-hidden />
+      <div className="absolute inset-[6%] arch animate-pulse-ring border border-brand/40" aria-hidden />
 
       {/* animated gradient ring */}
-      <div className="ring-arch relative aspect-[4/5] rounded-t-full rounded-b-[2.5rem] p-[3px] shadow-[var(--shadow-lift)]">
-        <div className="relative size-full overflow-hidden rounded-t-full rounded-b-[2.35rem] bg-card">
+      <div className="ring-arch arch relative aspect-[4/5] p-[3px] shadow-[var(--shadow-lift)]">
+        <div className="arch relative size-full overflow-hidden bg-card">
           {site.photo ? (
             <img
               src={site.photo}
