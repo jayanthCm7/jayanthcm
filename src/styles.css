@@ -52,6 +52,7 @@
   --color-success: var(--success);
   --color-surface: var(--surface);
   --color-hairline: var(--hairline);
+  --color-on-brand: var(--on-brand);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -100,6 +101,7 @@
   --brand: oklch(0.546 0.245 262.881); /* #2563eb */
   --brand-2: oklch(0.609 0.126 221.723); /* #0891b2 */
   --warm: oklch(0.705 0.213 47.604); /* #f97316 */
+  --on-brand: oklch(0.99 0.003 247);
   --success: oklch(0.627 0.17 149);
   --primary: oklch(0.208 0.042 265.755);
   --primary-foreground: oklch(0.984 0.003 247.858);
@@ -360,6 +362,31 @@
   height: 1px;
 }
 
+/* Animated conic ring around the portrait */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@utility ring-arch {
+  background: conic-gradient(
+    from var(--angle),
+    var(--brand),
+    var(--brand-2),
+    color-mix(in oklab, var(--brand-2) 30%, transparent),
+    var(--warm),
+    var(--brand)
+  );
+  animation: angle-spin 9s linear infinite;
+}
+
+@keyframes angle-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
 /* ---------- Buttons ---------- */
 @utility btn {
   position: relative;
@@ -424,7 +451,7 @@
 
 @utility btn-brand {
   background: var(--gradient-brand);
-  color: oklch(0.99 0 0);
+  color: var(--on-brand);
   box-shadow: 0 1px 0 oklch(1 0 0 / 25%) inset, var(--shadow-glow);
 }
 

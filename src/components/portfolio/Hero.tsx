@@ -133,8 +133,8 @@ function Portrait() {
       </div>
 
       <FloatCard className="-left-4 top-[18%] sm:-left-10" delay="0s">
-        <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2 text-primary-foreground">
-          <Sparkles className="size-4 text-background" />
+        <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2 text-on-brand">
+          <Sparkles className="size-4" />
         </span>
         <span className="leading-tight">
           <span className="eyebrow block text-[0.6rem]">Building</span>
