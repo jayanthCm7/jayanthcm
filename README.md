@@ -1,29 +1,34 @@
-# Welcome to your Lovable project
+# Dr Jayanth C M — Portfolio
 
-This project was built with [Lovable](https://lovable.dev).
+Single-page portfolio built with TanStack Start, React 19 and Tailwind CSS v4.
 
-## Build with Lovable
+## Edit content
+All text, links and projects live in **`src/content/site.ts`**. Footer legal text lives in
+`src/components/portfolio/legal.ts`. Design tokens (colours, fonts, shadows, animations) live in
+`src/styles.css`.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## Run locally
+```bash
+bun install
+bun run dev      # http://localhost:8080
+bun run build    # production build
 ```
 
-## Built with
+## Deploy
+- **Lovable:** click *Publish* in the editor (recommended — no setup).
+- **Cloudflare Workers:** the build targets Workers; `bun run build`, then deploy the output with Wrangler.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Replace checklist
+- [ ] Profile photo → add `public/images/jayanth-profile.jpg`, then set `site.photo = "/images/jayanth-profile.jpg"`
+- [ ] CV → add `public/Dr-Jayanth-CM-CV.pdf`, then set `site.cv.available = true`
+- [ ] LinkedIn URL (`site.socials.linkedin`)
+- [ ] GitHub URL (`site.socials.github`) and OPD Compass code link (`featuredProject.code`)
+- [ ] PHC location — `[Location]`
+- [ ] Internship hospital — `[Government Hospital name]`
+- [ ] NGO name — `[NGO name]`
+- [ ] College name — `[College name]` (education + leadership)
+- [ ] 2nd PUC year — `[Year]`
+- [ ] Other projects — `[Logo design work]`, `[Poster campaigns]`, `[Website for ___]`
+- [ ] Public URL → `site.siteUrl` (enables canonical tag), plus `public/sitemap.xml` and `public/robots.txt`
+- [ ] Social share image (1200×630) once the site has a public URL
+- [ ] `site.lastUpdated`

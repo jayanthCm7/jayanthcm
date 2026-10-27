@@ -1,0 +1,173 @@
+import type { CSSProperties, ReactNode } from "react";
+import { ArrowDown, ArrowUpRight, Download, MapPin, Sparkles } from "lucide-react";
+
+import { site } from "@/content/site";
+import { useMagnetic, useRipple, useTypewriter } from "@/hooks/use-motion";
+import { Container } from "./primitives";
+
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
+export function Hero() {
+  const word = useTypewriter(site.roles);
+  const magnetic = useMagnetic<HTMLAnchorElement>(0.25);
+  const ripple = useRipple();
+
+  return (
+    <section id="top" className="relative isolate overflow-hidden pb-24 pt-32 sm:pt-40 md:pb-32 md:pt-44">
+      <Backdrop />
+
+      <Container className="grid items-center gap-14 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-7">
+          <div className="load-up chip w-fit text-xs" style={d(0)}>
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-success" />
+            </span>
+            <span className="text-muted-foreground">Currently</span>
+            <span>Medical Officer · PHC</span>
+          </div>
+
+          <h1 className="load-up mt-7 text-[clamp(3.1rem,9vw,6.75rem)] font-bold leading-[0.92] tracking-[-0.055em] text-foreground" style={d(80)}>
+            Dr Jayanth
+            <br />
+            <span className="font-accent text-gradient pr-2 text-[1.08em] tracking-[-0.02em]">C M</span>
+          </h1>
+
+          <p className="load-up mt-6 flex min-h-[2.25rem] flex-wrap items-baseline gap-x-2 text-xl font-medium text-foreground md:text-2xl" style={d(160)}>
+            <span className="text-muted-foreground">I'm a</span>
+            <span className="relative">
+              <span aria-hidden>{word}</span>
+              <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[0.15em] animate-[caret_1s_steps(1)_infinite] bg-brand" aria-hidden />
+              <span className="sr-only">{site.roles.join(", ")}</span>
+            </span>
+          </p>
+
+          <p className="load-up mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground" style={d(240)}>
+            {site.positioning}
+          </p>
+
+          <div className="load-up mt-9 flex flex-wrap items-center gap-3" style={d(320)}>
+            <a
+              ref={magnetic}
+              href="#projects"
+              onPointerDown={ripple}
+              className="btn btn-primary group h-[3.25rem] px-6"
+            >
+              View my work
+              <ArrowUpRight className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+            <a href="#contact" onPointerDown={ripple} className="btn btn-ghost h-[3.25rem] px-6">
+              Say Hello <span aria-hidden>👋</span>
+            </a>
+            {site.cv.available ? (
+              <a href={site.cv.url} download className="btn h-[3.25rem] px-4 text-muted-foreground hover:text-foreground">
+                <Download /> Download CV
+              </a>
+            ) : null}
+          </div>
+
+          <div className="load-up mt-12 flex flex-wrap items-center gap-x-6 gap-y-3" style={d(400)}>
+            <div className="flex items-center gap-3 font-mono text-[0.78rem] uppercase tracking-[0.18em] text-muted-foreground">
+              {site.tagline.map((t, i) => (
+                <span key={t} className="flex items-center gap-3">
+                  {i > 0 ? <span className="size-1 rounded-full bg-warm" aria-hidden /> : null}
+                  {t.replace(".", "")}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="md:col-span-5">
+          <div className="load-up" style={d(200)}>
+            <Portrait />
+          </div>
+        </div>
+      </Container>
+
+      <a
+        href="#about"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground md:flex"
+      >
+        <ArrowDown className="size-3.5 animate-bounce" /> Scroll
+      </a>
+    </section>
+  );
+}
+
+function Backdrop() {
+  return (
+    <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+      <div className="bg-grid absolute inset-0" />
+      <div className="absolute -left-[10%] top-[-10%] size-[42rem] animate-blob rounded-full bg-[var(--blob-1)] blur-[110px]" />
+      <div className="absolute right-[-12%] top-[10%] size-[36rem] animate-blob rounded-full bg-[var(--blob-2)] blur-[110px] [animation-delay:-7s]" />
+      <div className="absolute bottom-[-20%] left-[30%] size-[28rem] animate-blob rounded-full bg-[var(--blob-3)] blur-[120px] [animation-delay:-14s]" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
+    </div>
+  );
+}
+
+function Portrait() {
+  return (
+    <div className="relative mx-auto w-full max-w-[400px]">
+      {/* pulsing halo */}
+      <div className="absolute inset-[6%] arch animate-pulse-ring border border-brand/40" aria-hidden />
+
+      {/* animated gradient ring */}
+      <div className="ring-arch arch relative aspect-[4/5] p-[3px] shadow-[var(--shadow-lift)]">
+        <div className="arch relative size-full overflow-hidden bg-card">
+          {site.photo ? (
+            <img
+              src={site.photo}
+              alt={`Portrait of ${site.name}`}
+              width={800}
+              height={1000}
+              loading="eager"
+              decoding="async"
+              className="size-full object-cover"
+            />
+          ) : (
+            <Monogram />
+          )}
+        </div>
+      </div>
+
+      <FloatCard className="-left-4 top-[18%] sm:-left-10" delay="0s">
+        <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2 text-on-brand">
+          <Sparkles className="size-4" />
+        </span>
+        <span className="leading-tight">
+          <span className="eyebrow block text-[0.6rem]">Building</span>
+          <span className="text-sm font-semibold text-foreground">OPD Compass</span>
+        </span>
+      </FloatCard>
+
+      <FloatCard className="-right-3 bottom-[14%] sm:-right-8" delay="-3s">
+        <MapPin className="size-4 text-warm" />
+        <span className="text-sm font-semibold text-foreground">Bengaluru, IN</span>
+      </FloatCard>
+    </div>
+  );
+}
+
+function Monogram() {
+  return (
+    <div className="relative grid size-full place-items-center overflow-hidden bg-secondary">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,var(--blob-2),transparent_60%),radial-gradient(circle_at_80%_90%,var(--blob-1),transparent_55%)]" />
+      <div className="bg-grid absolute inset-0 opacity-70" />
+      <span className="font-accent text-gradient relative text-[9rem] leading-none">{site.initials}</span>
+      <span className="eyebrow absolute bottom-6 text-[0.6rem]">[ Your photo here ]</span>
+    </div>
+  );
+}
+
+function FloatCard({ children, className, delay }: { children: ReactNode; className?: string; delay: string }) {
+  return (
+    <div
+      className={`glass absolute flex animate-float items-center gap-2.5 rounded-2xl border border-border px-3.5 py-2.5 shadow-[var(--shadow-lift)] ${className ?? ""}`}
+      style={{ animationDelay: delay }}
+    >
+      {children}
+    </div>
+  );
+}
