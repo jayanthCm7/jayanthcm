@@ -15,7 +15,7 @@ export function useInView<T extends HTMLElement>(threshold = 0.15) {
     }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry?.isIntersecting) {
           el.classList.add("is-visible");
           io.disconnect();
         }
@@ -179,16 +179,16 @@ export function useTypewriter(words: readonly string[], { type = 70, erase = 35,
       let i = 0;
       const id = window.setInterval(() => {
         i = (i + 1) % words.length;
-        setText(words[i]);
+        setText(words[i] ?? "");
       }, 2600);
       return () => window.clearInterval(id);
     }
     let wordIndex = 0;
-    let charIndex = words[0].length;
+    let charIndex = words[0]?.length ?? 0;
     let deleting = false;
     let timer = 0;
     const tick = () => {
-      const word = words[wordIndex];
+      const word = words[wordIndex] ?? "";
       if (!deleting) {
         charIndex++;
         setText(word.slice(0, charIndex));
