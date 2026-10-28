@@ -9,12 +9,12 @@ export const site = {
   firstName: "Jayanth",
   lastName: "C M",
   initials: "JC",
-  title: "MBBS | Medical Officer | Health-Tech Builder",
+  title: "MBBS | Medical Officer | Health-Tech Builder | Tech Enthusiast",
   location: "Bengaluru, Karnataka, India",
   tagline: ["Care.", "Curiosity.", "Innovation."],
   positioning:
     "A doctor who builds practical digital tools for clinicians, with a focus on AI in healthcare and medical innovation.",
-  roles: ["Medical Officer", "Clinical Tool Builder", "AI in Healthcare Enthusiast", "Designer"],
+  roles: ["Medical Officer", "Clinical Tool Builder", "AI in Healthcare Enthusiast", "Tech Enthusiast", "Designer"],
 
   /** Profile photo. Set to "/images/jayanth-profile.jpg" after adding the file to public/images. Empty = monogram. */
   photo: "",
