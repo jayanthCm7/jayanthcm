@@ -63,7 +63,7 @@ export const about = {
     {
       icon: "palette",
       title: "Digital Creativity",
-      body: "Logos, posters and websites ,apps,content,media— design that communicates clearly.",
+      body: "Logos, posters, websites, apps and media — clear, purposeful design.",
     },
     {
       icon: "users",
