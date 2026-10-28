@@ -155,8 +155,15 @@ function Monogram() {
     <div className="relative grid size-full place-items-center overflow-hidden bg-secondary">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,var(--blob-2),transparent_60%),radial-gradient(circle_at_80%_90%,var(--blob-1),transparent_55%)]" />
       <div className="bg-grid absolute inset-0 opacity-70" />
-      <span className="font-accent text-gradient relative text-[9rem] leading-none">{site.initials}</span>
-      <span className="eyebrow absolute bottom-6 text-[0.6rem]">[ Your photo here ]</span>
+      <div className="absolute inset-6 rounded-[1.75rem] border border-border/70" />
+      <div className="absolute inset-10 rounded-[1.25rem] border border-border/40" />
+      <span className="eyebrow absolute top-8 text-[0.6rem] tracking-[0.3em]">Est. Medicine · Design · AI</span>
+      <span className="font-accent text-gradient relative text-[9rem] leading-none drop-shadow-sm">{site.initials}</span>
+      <span className="absolute bottom-8 flex items-center gap-3">
+        <span className="h-px w-8 bg-gradient-to-r from-transparent to-brand" />
+        <span className="eyebrow text-[0.6rem] tracking-[0.3em]">{site.name}</span>
+        <span className="h-px w-8 bg-gradient-to-l from-transparent to-brand-2" />
+      </span>
     </div>
   );
 }
