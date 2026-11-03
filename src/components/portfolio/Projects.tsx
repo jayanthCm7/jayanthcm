@@ -144,7 +144,7 @@ export function Projects() {
                 </div>
                 <div className="mt-5 flex items-center justify-between">
                   <span className="eyebrow text-[0.65rem]">{o.kind}</span>
-                  <span className="font-mono text-[0.65rem] text-muted-foreground">Coming soon</span>
+                  <span className="font-mono text-[0.65rem] text-muted-foreground">{"status" in o ? o.status : "Coming soon"}</span>
                 </div>
                 <h3 className="mt-2 text-lg font-semibold text-foreground">{o.title}</h3>
               </article>
