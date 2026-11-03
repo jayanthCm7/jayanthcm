@@ -166,7 +166,7 @@ export const featuredProject = {
 export const otherProjects = [
   { title: "[Logo design work]", kind: "Brand identity", icon: "pen" },
   { title: "[Poster campaigns]", kind: "Campaign design", icon: "palette" },
-  { title: "[Website for ___]", kind: "Web design", icon: "code" },
+  { title: "OPD Compass · This portfolio", kind: "Websites I've built", icon: "code", status: "Live" },
 ];
 
 export const skills = [
