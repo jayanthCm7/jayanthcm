@@ -2,7 +2,7 @@ import { ArrowUpRight, Calculator, Github, ShieldCheck, TriangleAlert } from "lu
 
 import { featuredProject as p, otherProjects } from "@/content/site";
 import { spotlightHandler, useRipple, useTilt } from "@/hooks/use-motion";
-import { Container, NamedIcon, Reveal, SectionHeader } from "./primitives";
+import { Container, Reveal, SectionHeader } from "./primitives";
 
 export function Projects() {
   const tilt = useTilt<HTMLDivElement>(6);
@@ -137,16 +137,22 @@ export function Projects() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {otherProjects.map((o, i) => (
             <Reveal key={o.title} delay={i * 90}>
-              <article onPointerMove={spotlightHandler} className="surface-card card-lift spotlight group h-full overflow-hidden p-6">
-                <div className="relative grid aspect-[16/10] place-items-center overflow-hidden rounded-xl border border-dashed border-border bg-secondary">
-                  <div className="bg-grid absolute inset-0" aria-hidden />
-                  <NamedIcon name={o.icon} className="relative size-8 text-muted-foreground transition-all duration-500 group-hover:scale-110 group-hover:text-brand" />
+              <article onPointerMove={spotlightHandler} className="surface-card card-lift spotlight group h-full overflow-hidden p-4">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-secondary">
+                  <img
+                    src={o.image}
+                    alt={o.alt}
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-cover object-top transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
+                  />
                 </div>
-                <div className="mt-5 flex items-center justify-between">
+                <div className="mt-4">
                   <span className="eyebrow text-[0.65rem]">{o.kind}</span>
-                  <span className="font-mono text-[0.65rem] text-muted-foreground">{"status" in o ? o.status : "Coming soon"}</span>
+                  <h3 className="mt-1 text-lg font-semibold text-foreground">{o.title}</h3>
                 </div>
-                <h3 className="mt-2 text-lg font-semibold text-foreground">{o.title}</h3>
               </article>
             </Reveal>
           ))}

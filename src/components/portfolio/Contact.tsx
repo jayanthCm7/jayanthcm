@@ -25,7 +25,7 @@ export function Contact() {
             <div className="grid gap-14 md:grid-cols-12 md:gap-10">
               <div className="md:col-span-7">
                 <div className="eyebrow flex items-center gap-3">
-                  <span className="text-brand">06</span>
+                  <span className="text-brand">07</span>
                   <span className="h-px w-8 bg-border" aria-hidden />
                   <span>Get in touch</span>
                 </div>

@@ -10,7 +10,7 @@ export function Skills() {
       <div className="hairline-x absolute inset-x-0 top-0" aria-hidden />
       <Container>
         <SectionHeader
-          index="04"
+          index="05"
           eyebrow="Skills"
           title={
             <>

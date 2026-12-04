@@ -42,6 +42,7 @@ export const nav = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Work" },
+  { id: "writing", label: "Writing" },
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
@@ -164,10 +165,17 @@ export const featuredProject = {
 };
 
 export const otherProjects = [
-  { title: "[Logo design work]", kind: "Brand identity", icon: "pen" },
-  { title: "[Poster campaigns]", kind: "Campaign design", icon: "palette" },
-  { title: "OPD Compass · This portfolio", kind: "Websites I've built", icon: "code", status: "Live" },
+  {
+    title: "This portfolio",
+    kind: "Website",
+    image: "/images/portfolio-preview.png",
+    alt: "Screenshot of Dr Jayanth C M’s portfolio website",
+  },
 ];
+
+export const medicalWritingCopy = {
+  lead: "A space for clinical articles and explainers. Writing samples can be added here when ready.",
+};
 
 export const skills = [
   {
@@ -203,18 +211,18 @@ export const skills = [
 export const education = [
   {
     degree: "MBBS",
-    school: "Rajiv Gandhi University of Health Sciences (RGUHS), [College name]",
+    school: "Rajiv Gandhi University of Health Sciences (RGUHS)",
     period: "2020 – 2026",
   },
   {
-    degree: "2nd PUC (PCMB)",
+    degree: "12th",
     school: "Department of Pre-University Education, Karnataka",
     period: "[Year]",
     score: "94%",
   },
 ];
 
-export const leadership = { role: "Class Representative", org: "[College name]" };
+export const leadership = { role: "Class Representative" };
 
 export const languages = ["English", "Kannada", "Hindi"];
 

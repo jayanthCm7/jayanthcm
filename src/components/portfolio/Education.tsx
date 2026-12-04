@@ -10,7 +10,7 @@ export function Education() {
       <div className="hairline-x absolute inset-x-0 top-0" aria-hidden />
       <Container>
         <SectionHeader
-          index="05"
+          index="06"
           eyebrow="Education"
           title={
             <>
@@ -49,7 +49,6 @@ export function Education() {
               <div>
                 <div className="eyebrow text-[0.65rem]">Leadership</div>
                 <p className="mt-1 text-lg font-semibold text-foreground">{leadership.role}</p>
-                <p className="text-sm text-muted-foreground">{leadership.org}</p>
               </div>
             </article>
           </Reveal>

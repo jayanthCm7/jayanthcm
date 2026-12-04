@@ -35,7 +35,7 @@ export function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-0.5 md:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {nav.map((item) => (
             <li key={item.id}>
               <a
@@ -75,7 +75,7 @@ export function Navbar() {
           )}
           <button
             type="button"
-            className="icon-btn size-10 md:hidden"
+            className="icon-btn size-10 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -88,7 +88,7 @@ export function Navbar() {
         {open ? (
           <div
             id="mobile-menu"
-            className="glass spring-in absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-3xl border border-border p-2 shadow-[var(--shadow-lift)] md:hidden"
+            className="glass spring-in absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-3xl border border-border p-2 shadow-[var(--shadow-lift)] lg:hidden"
           >
             <ul className="grid">
               {nav.map((item) => (
