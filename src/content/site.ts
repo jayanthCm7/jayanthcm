@@ -174,7 +174,7 @@ export const otherProjects = [
 ];
 
 export const medicalWritingCopy = {
-  lead: "A space for clinical articles and explainers. Writing samples can be added here when ready.",
+  lead: "Clear, evidence-informed writing on medicine and healthcare.",
 };
 
 export const skills = [

@@ -1,4 +1,4 @@
-- [ ] Remove the college-name placeholders and rename the education label to 12th.
-- [ ] Replace generic project art with a real portfolio website screenshot.
-- [ ] Add a Medical Writing section and matching navigation link.
-- [ ] Verify desktop/mobile rendering, run the routing test, and review build logs.
+- [x] Remove the college-name placeholders and rename the education label to 12th.
+- [x] Replace generic project art with a real portfolio website screenshot.
+- [x] Add a Medical Writing section and matching navigation link.
+- [x] Verify desktop/mobile rendering, run the routing test, and review build logs.
