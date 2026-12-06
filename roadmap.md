@@ -1,3 +1,5 @@
+- [x] Restore separate logo-design and poster-campaign cards alongside the existing website work.
+- [x] Verify the restored cards in the preview and review build logs.
 - [x] Remove the college-name placeholders and rename the education label to 12th.
 - [x] Replace generic project art with a real portfolio website screenshot.
 - [x] Add a Medical Writing section and matching navigation link.

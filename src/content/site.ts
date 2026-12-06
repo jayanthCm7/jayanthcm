@@ -165,11 +165,14 @@ export const featuredProject = {
 };
 
 export const otherProjects = [
+  { title: "Logo design work", kind: "Brand identity", icon: "pen" },
+  { title: "Poster campaigns", kind: "Campaign design", icon: "palette" },
   {
     title: "This portfolio",
     kind: "Website",
     image: "/images/portfolio-preview.png",
     alt: "Screenshot of Dr Jayanth C M’s portfolio website",
+    status: "Live",
   },
 ];
 
