@@ -1,6 +1,6 @@
-import { ArrowUpRight, Calculator, Github, ShieldCheck, TriangleAlert } from "lucide-react";
+import { ArrowUpRight, BookOpen, Calculator, Github, ShieldCheck, TriangleAlert } from "lucide-react";
 
-import { featuredProject as p, otherProjects } from "@/content/site";
+import { featuredProject as p, handbookProject, otherProjects } from "@/content/site";
 import { spotlightHandler, useRipple, useTilt } from "@/hooks/use-motion";
 import { Container, NamedIcon, Reveal, SectionHeader } from "./primitives";
 
@@ -130,6 +130,34 @@ export function Projects() {
                 {p.note}
               </p>
             </div>
+          </article>
+        </Reveal>
+
+        <Reveal className="mt-6" delay={120}>
+          <article className="surface-card grid gap-5 p-5 sm:p-7 md:grid-cols-[auto_1fr_auto] md:items-center">
+            <div className="grid size-12 place-items-center rounded-lg border border-border bg-secondary text-brand">
+              <BookOpen className="size-5" aria-hidden />
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold text-foreground">{handbookProject.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {handbookProject.description}
+              </p>
+              <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+                <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warm" aria-hidden />
+                {handbookProject.note}
+              </p>
+            </div>
+            <a
+              href={handbookProject.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              onPointerDown={ripple}
+              className="btn btn-primary group whitespace-nowrap"
+            >
+              {handbookProject.button}
+              <ArrowUpRight className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
           </article>
         </Reveal>
 

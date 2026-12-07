@@ -3,6 +3,10 @@
  * Anything written in [square brackets] is a placeholder for you to replace.
  */
 import opdCompassShot from "@/assets/opd-compass.png.asset.json";
+import antibioticsPoster from "@/assets/responsible-antibiotic-use-poster.png.asset.json";
+import paracetamolPoster from "@/assets/paracetamol-overdose-poster.png.asset.json";
+import hypertensionPoster from "@/assets/hypertension-awareness-poster.png.asset.json";
+import denguePoster from "@/assets/dengue-warning-signs-poster.png.asset.json";
 
 export const site = {
   name: "Dr Jayanth C M",
@@ -178,6 +182,39 @@ export const otherProjects = [
 
 export const medicalWritingCopy = {
   lead: "Clear, evidence-informed writing on medicine and healthcare.",
+  category: "Personal projects · Medical Writing & Health Communication",
+};
+
+export const medicalWritingProjects = [
+  {
+    title: "Antibiotics: Responsible Use",
+    image: antibioticsPoster.url,
+    alt: "Educational poster about responsible antibiotic use",
+  },
+  {
+    title: "Paracetamol Overdose: Medication Safety",
+    image: paracetamolPoster.url,
+    alt: "Educational poster about paracetamol overdose and medication safety",
+  },
+  {
+    title: "Hypertension Awareness",
+    image: hypertensionPoster.url,
+    alt: "Educational poster about hypertension awareness",
+  },
+  {
+    title: "Dengue Warning Signs",
+    image: denguePoster.url,
+    alt: "Educational poster about dengue warning signs",
+  },
+];
+
+export const handbookProject = {
+  title: "OPD Compass — Educational PDF Handbook",
+  description:
+    "A downloadable collection of Medicine and Obstetrics & Gynaecology case notes for medical learners and practitioners.",
+  link: "https://topmate.io/drjayanth_c_m/2443504",
+  button: "Get the PDF",
+  note: "Educational reference; not clinically validated. Verify information against current guidelines and independent clinical judgement.",
 };
 
 export const skills = [
