@@ -88,7 +88,7 @@ export const about = {
 export const experience = [
   {
     role: "Medical Officer",
-    org: "Primary Health Centre (PHC), [Location]",
+    org: "Primary Health Centre (PHC)",
     period: "June 2026 – Present",
     current: true,
     points: [
@@ -100,7 +100,7 @@ export const experience = [
   },
   {
     role: "Medical Intern",
-    org: "[Government Hospital name], Karnataka",
+    org: "Government Hospital",
     period: "2025 – 2026",
     points: [
       "Patient evaluation, ward management, emergency care, minor procedures, documentation",
@@ -119,7 +119,7 @@ export const experience = [
   },
   {
     role: "State Design & Technology Coordinator",
-    org: "[NGO name] (student network)",
+    org: "NGO",
     period: "2021 – 2024",
     points: [
       "Led state-level design and technology initiatives; digital content and campaign materials",
@@ -127,11 +127,11 @@ export const experience = [
     ],
   },
   {
-    role: "Freelance Designer",
+    role: "Freelancing",
     org: "Independent",
     period: "2021 – Present",
     current: true,
-    points: ["Logos, posters and website design"],
+    points: ["Logo and poster design", "Website designing", "Medical writing"],
   },
 ];
 

@@ -80,7 +80,7 @@ export function Hero() {
 
         <div className="md:col-span-5">
           <div className="load-up" style={d(200)}>
-            <Portrait />
+            <IdentitySeal />
           </div>
         </div>
       </Container>
@@ -107,63 +107,32 @@ function Backdrop() {
   );
 }
 
-function Portrait() {
+function IdentitySeal() {
   return (
-    <div className="relative mx-auto w-full max-w-[400px]">
-      {/* pulsing halo */}
-      <div className="absolute inset-[6%] arch animate-pulse-ring border border-brand/40" aria-hidden />
-
-      {/* animated gradient ring */}
-      <div className="ring-arch arch relative aspect-[4/5] p-[3px] shadow-[var(--shadow-lift)]">
-        <div className="arch relative size-full overflow-hidden bg-card">
-          {site.photo ? (
-            <img
-              src={site.photo}
-              alt={`Portrait of ${site.name}`}
-              width={800}
-              height={1000}
-              loading="eager"
-              decoding="async"
-              className="size-full object-cover"
-            />
-          ) : (
-            <Monogram />
-          )}
+    <div className="relative mx-auto w-full max-w-[280px]" data-testid="identity-seal">
+      <div className="absolute -inset-4 rounded-full border border-brand/20" aria-hidden />
+      <div className="ring-arch relative aspect-square rounded-full p-[3px] shadow-[var(--shadow-lift)]">
+        <div className="relative grid size-full place-items-center overflow-hidden rounded-full bg-card">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,var(--blob-2),transparent_60%),radial-gradient(circle_at_80%_90%,var(--blob-1),transparent_55%)]" aria-hidden />
+          <div className="bg-grid absolute inset-0 opacity-50" aria-hidden />
+          <div className="absolute inset-4 rounded-full border border-border/70" aria-hidden />
+          <div className="absolute inset-7 rounded-full border border-border/40" aria-hidden />
+          <span className="eyebrow absolute top-12 text-[0.55rem] tracking-[0.18em]">Medicine · Design · AI</span>
+          <span className="font-accent text-gradient relative pb-3 text-7xl leading-none">{site.initials}</span>
+          <svg className="absolute bottom-[27%] h-7 w-36 text-brand" viewBox="0 0 180 36" fill="none" aria-hidden>
+            <path d="M0 20H45L54 14L62 25L73 3L83 33L94 16L105 20H180" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span className="eyebrow absolute bottom-12 text-[0.55rem] tracking-[0.15em]">{site.name}</span>
         </div>
       </div>
-
-      <FloatCard className="-left-4 top-[18%] sm:-left-10" delay="0s">
-        <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2 text-on-brand">
-          <Sparkles className="size-4" />
-        </span>
-        <span className="leading-tight">
-          <span className="eyebrow block text-[0.6rem]">Building</span>
-          <span className="text-sm font-semibold text-foreground">OPD Compass</span>
-        </span>
+      <FloatCard className="-left-4 -top-5" delay="0s">
+        <span className="grid size-7 place-items-center rounded-full bg-brand text-on-brand"><Sparkles className="size-3.5" /></span>
+        <span className="leading-tight"><span className="eyebrow block text-[0.55rem]">Building</span><span className="text-xs font-semibold text-foreground">OPD Compass</span></span>
       </FloatCard>
-
-      <FloatCard className="-right-3 bottom-[14%] sm:-right-8" delay="-3s">
-        <MapPin className="size-4 text-warm" />
-        <span className="text-sm font-semibold text-foreground">Bengaluru, IN</span>
+      <FloatCard className="-right-3 -bottom-4" delay="-3s">
+        <MapPin className="size-3.5 text-warm" />
+        <span className="text-xs font-semibold text-foreground">Bengaluru, IN</span>
       </FloatCard>
-    </div>
-  );
-}
-
-function Monogram() {
-  return (
-    <div className="relative grid size-full place-items-center overflow-hidden bg-secondary">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,var(--blob-2),transparent_60%),radial-gradient(circle_at_80%_90%,var(--blob-1),transparent_55%)]" />
-      <div className="bg-grid absolute inset-0 opacity-70" />
-      <div className="absolute inset-6 rounded-[1.75rem] border border-border/70" />
-      <div className="absolute inset-10 rounded-[1.25rem] border border-border/40" />
-      <span className="eyebrow absolute top-8 text-[0.6rem] tracking-[0.3em]">Est. Medicine · Design · AI</span>
-      <span className="font-accent text-gradient relative text-[9rem] leading-none drop-shadow-sm">{site.initials}</span>
-      <span className="absolute bottom-8 flex items-center gap-3">
-        <span className="h-px w-8 bg-gradient-to-r from-transparent to-brand" />
-        <span className="eyebrow text-[0.6rem] tracking-[0.3em]">{site.name}</span>
-        <span className="h-px w-8 bg-gradient-to-l from-transparent to-brand-2" />
-      </span>
     </div>
   );
 }

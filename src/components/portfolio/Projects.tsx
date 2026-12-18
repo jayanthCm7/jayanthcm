@@ -161,37 +161,33 @@ export function Projects() {
           </article>
         </Reveal>
 
-        {/* Other */}
+        {/* Image-backed work retains its preview; design services stay compact. */}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {otherProjects.map((o, i) => (
+          {otherProjects.filter((o) => "image" in o).map((o, i) => (
             <Reveal key={o.title} delay={i * 90}>
-              <article onPointerMove={spotlightHandler} className="surface-card card-lift spotlight group h-full overflow-hidden p-4">
-                {"image" in o ? (
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-secondary">
-                    <img
-                      src={o.image}
-                      alt={o.alt}
-                      width={1200}
-                      height={750}
-                      loading="lazy"
-                      decoding="async"
-                      className="size-full object-cover object-top transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
-                    />
-                  </div>
-                ) : (
-                  <div className="relative grid aspect-[16/10] place-items-center overflow-hidden rounded-xl border border-dashed border-border bg-secondary">
-                    <div className="bg-grid absolute inset-0" aria-hidden />
-                    <NamedIcon name={o.icon} className="relative size-8 text-muted-foreground transition-all duration-500 group-hover:scale-110 group-hover:text-brand" />
-                  </div>
-                )}
+              <article onPointerMove={spotlightHandler} className="surface-card card-lift spotlight group overflow-hidden p-4">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-secondary">
+                  <img src={o.image} alt={o.alt} width={1200} height={750} loading="lazy" decoding="async" className="size-full object-cover object-top" />
+                </div>
                 <div className="mt-4">
                   <div className="flex items-center justify-between gap-3">
                     <span className="eyebrow text-[0.65rem]">{o.kind}</span>
-                    <span className="shrink-0 font-mono text-[0.65rem] text-muted-foreground">
-                      {"status" in o ? o.status : "Coming soon"}
-                    </span>
+                    <span className="font-mono text-[0.65rem] text-muted-foreground">{o.status}</span>
                   </div>
                   <h3 className="mt-1 text-lg font-semibold text-foreground">{o.title}</h3>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {otherProjects.filter((o) => !("image" in o)).map((o, i) => (
+            <Reveal key={o.title} delay={i * 90}>
+              <article className="surface-card flex items-center gap-3 px-4 py-3">
+                <NamedIcon name={o.icon ?? "pen"} className="size-5 shrink-0 text-brand" />
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground">{o.title}</h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{o.kind}</p>
                 </div>
               </article>
             </Reveal>

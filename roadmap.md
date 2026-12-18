@@ -4,3 +4,6 @@
 - [x] Replace generic project art with a real portfolio website screenshot.
 - [x] Add a Medical Writing section and matching navigation link.
 - [x] Verify desktop/mobile rendering, run the routing test, and review build logs.
+- [x] Simplify employer names and update freelancing services.
+- [x] Make text-only design work compact and replace the large portrait area with a small identity seal.
+- [x] Verify the requested text and compact artwork on desktop and mobile.
