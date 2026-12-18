@@ -109,31 +109,119 @@ function Backdrop() {
 
 function IdentitySeal() {
   return (
-    <div className="relative mx-auto w-full max-w-[280px]" data-testid="identity-seal">
-      <div className="absolute -inset-4 rounded-full border border-brand/20" aria-hidden />
+    <div className="relative mx-auto w-full max-w-[330px]" data-testid="identity-seal">
+      {/* pulsing halo */}
+      <div className="absolute inset-[9%] animate-pulse-ring rounded-full border border-brand/40" aria-hidden />
+
+      {/* animated gradient ring */}
       <div className="ring-arch relative aspect-square rounded-full p-[3px] shadow-[var(--shadow-lift)]">
-        <div className="relative grid size-full place-items-center overflow-hidden rounded-full bg-card">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,var(--blob-2),transparent_60%),radial-gradient(circle_at_80%_90%,var(--blob-1),transparent_55%)]" aria-hidden />
-          <div className="bg-grid absolute inset-0 opacity-50" aria-hidden />
-          <div className="absolute inset-4 rounded-full border border-border/70" aria-hidden />
-          <div className="absolute inset-7 rounded-full border border-border/40" aria-hidden />
-          <span className="eyebrow absolute top-12 text-[0.55rem] tracking-[0.18em]">Medicine · Design · AI</span>
-          <span className="font-accent text-gradient relative pb-3 text-7xl leading-none">{site.initials}</span>
-          <svg className="absolute bottom-[27%] h-7 w-36 text-brand" viewBox="0 0 180 36" fill="none" aria-hidden>
-            <path d="M0 20H45L54 14L62 25L73 3L83 33L94 16L105 20H180" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span className="eyebrow absolute bottom-12 text-[0.55rem] tracking-[0.15em]">{site.name}</span>
+        <div className="relative size-full overflow-hidden rounded-full bg-card">
+          <Medallion />
         </div>
       </div>
-      <FloatCard className="-left-4 -top-5" delay="0s">
-        <span className="grid size-7 place-items-center rounded-full bg-brand text-on-brand"><Sparkles className="size-3.5" /></span>
-        <span className="leading-tight"><span className="eyebrow block text-[0.55rem]">Building</span><span className="text-xs font-semibold text-foreground">OPD Compass</span></span>
+
+      <FloatCard className="-left-5 -top-4 sm:-left-9" delay="0s">
+        <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2 text-on-brand">
+          <Sparkles className="size-4" />
+        </span>
+        <span className="leading-tight">
+          <span className="eyebrow block text-[0.6rem]">Building</span>
+          <span className="text-sm font-semibold text-foreground">OPD Compass</span>
+        </span>
       </FloatCard>
-      <FloatCard className="-right-3 -bottom-4" delay="-3s">
-        <MapPin className="size-3.5 text-warm" />
-        <span className="text-xs font-semibold text-foreground">Bengaluru, IN</span>
+
+      <FloatCard className="-right-4 -bottom-3 sm:-right-7" delay="-3s">
+        <MapPin className="size-4 text-warm" />
+        <span className="text-sm font-semibold text-foreground">Bengaluru, IN</span>
       </FloatCard>
     </div>
+  );
+}
+
+/**
+ * Compact identity medallion — no photo needed.
+ * Monogram over concentric insets, a rotating caption ring, instrument bezel
+ * ticks and a live ECG trace.
+ */
+function Medallion() {
+  return (
+    <div className="relative grid size-full place-items-center overflow-hidden bg-secondary">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,var(--blob-2),transparent_60%),radial-gradient(circle_at_80%_90%,var(--blob-1),transparent_55%)]" />
+      <div className="bg-grid absolute inset-0 opacity-70" />
+
+      {/* bezel ticks */}
+      <div
+        className="absolute inset-[3%] rounded-full opacity-70"
+        aria-hidden
+        style={{
+          background:
+            "repeating-conic-gradient(from 0deg, var(--border) 0 0.9deg, transparent 0.9deg 7.5deg)",
+          maskImage: "radial-gradient(circle, transparent 88%, black 89%, black 96%, transparent 97%)",
+        }}
+      />
+
+      {/* concentric insets */}
+      <div className="absolute inset-[14%] rounded-full border border-border/70" aria-hidden />
+      <div className="absolute inset-[18%] rounded-full border border-border/40" aria-hidden />
+
+      {/* rotating caption ring */}
+      <svg
+        viewBox="0 0 200 200"
+        aria-hidden
+        className="absolute inset-0 size-full animate-spin-slow [animation-duration:38s]"
+      >
+        <defs>
+          <path
+            id="medallion-caption"
+            d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0"
+          />
+        </defs>
+        <text
+          fill="var(--muted-foreground)"
+          className="font-mono uppercase"
+          style={{ fontSize: 7.6, letterSpacing: "0.3em" }}
+        >
+          <textPath href="#medallion-caption">
+            MBBS · Medical Officer · Health-Tech Builder · AI in Healthcare ·
+          </textPath>
+        </text>
+      </svg>
+
+      {/* centre */}
+      <div className="relative flex flex-col items-center">
+        <span className="font-accent text-gradient text-[5.25rem] leading-none drop-shadow-sm">
+          {site.initials}
+        </span>
+        <EcgTrace />
+        <span className="eyebrow mt-1.5 text-[0.56rem] tracking-[0.28em]">{site.name}</span>
+      </div>
+    </div>
+  );
+}
+
+/** Faint trace with a bright pulse travelling along it. */
+function EcgTrace() {
+  const d = "M2 12 H26 l5 0 4 -8 5 16 4 -12 3 4 H62 l6 0 3 -5 4 10 3 -5 H118";
+  return (
+    <svg viewBox="0 0 120 24" fill="none" className="mt-2 h-5 w-28" aria-hidden>
+      <path
+        d={d}
+        stroke="var(--border)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d={d}
+        stroke="var(--brand)"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        pathLength={1}
+        strokeDasharray="0.26 0.74"
+        className="animate-[ecg_3.2s_linear_infinite]"
+      />
+    </svg>
   );
 }
 

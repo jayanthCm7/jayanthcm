@@ -606,6 +606,10 @@
     transform: translateY(-10px);
   }
 }
+@keyframes ecg {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -1; }
+}
 @keyframes pulse-ring {
   0% {
     transform: scale(1);
