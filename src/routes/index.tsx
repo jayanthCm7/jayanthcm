@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import ogPreview from "@/assets/og-preview.mp4.asset.json";
 import { site } from "@/content/site";
 import { getRequestOrigin } from "@/lib/origin.functions";
 import { Navbar } from "@/components/portfolio/Navbar";
@@ -16,6 +17,7 @@ import { Footer } from "@/components/portfolio/Footer";
 const title = "Dr Jayanth C M | MBBS · Medical Officer · Health-Tech Builder";
 const description =
   "Dr Jayanth C M — Medical Officer in Bengaluru building practical digital tools for clinicians, with a focus on AI in healthcare and medical innovation.";
+const ogVideoUrl = `https://jayanthcm.lovable.app${ogPreview.url}`;
 
 const personLd = {
   "@context": "https://schema.org",
@@ -42,6 +44,11 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { property: "og:video", content: ogVideoUrl },
+      { property: "og:video:secure_url", content: ogVideoUrl },
+      { property: "og:video:type", content: "video/mp4" },
+      { property: "og:video:width", content: "1200" },
+      { property: "og:video:height", content: "630" },
       ...(loaderData
         ? [
             { property: "og:url", content: `${loaderData}/` },
