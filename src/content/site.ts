@@ -8,6 +8,13 @@ import paracetamolPoster from "@/assets/paracetamol-overdose-poster.png.asset.js
 import hypertensionPoster from "@/assets/hypertension-awareness-poster.png.asset.json";
 import denguePoster from "@/assets/dengue-warning-signs-poster.png.asset.json";
 
+/**
+ * Hosted assets live on Lovable's asset host. Prefixing them with this origin
+ * keeps the OPD Compass screenshot and the medical writing posters reachable
+ * when the same code is served from another domain (e.g. a Cloudflare Worker).
+ */
+const assetOrigin = "https://jayanthcm.lovable.app";
+
 export const site = {
   name: "Dr Jayanth C M",
   firstName: "Jayanth",
@@ -141,7 +148,7 @@ export const featuredProject = {
   year: "2026",
   live: "https://opdcompass.medtech.workers.dev",
   code: "https://github.com/yourusername/opd-compass", // [replace]
-  image: opdCompassShot.url,
+  image: `${assetOrigin}${opdCompassShot.url}`,
   description:
     "Browser-based OPD reference covering 64 cases (46 Medicine, 18 Obstetrics & Gynaecology) with diagnosis, investigations, treatment guidance, cautions and red-flag referral criteria.",
   stats: [
@@ -188,22 +195,22 @@ export const medicalWritingCopy = {
 export const medicalWritingProjects = [
   {
     title: "Antibiotics: Responsible Use",
-    image: antibioticsPoster.url,
+    image: `${assetOrigin}${antibioticsPoster.url}`,
     alt: "Educational poster about responsible antibiotic use",
   },
   {
     title: "Paracetamol Overdose: Medication Safety",
-    image: paracetamolPoster.url,
+    image: `${assetOrigin}${paracetamolPoster.url}`,
     alt: "Educational poster about paracetamol overdose and medication safety",
   },
   {
     title: "Hypertension Awareness",
-    image: hypertensionPoster.url,
+    image: `${assetOrigin}${hypertensionPoster.url}`,
     alt: "Educational poster about hypertension awareness",
   },
   {
     title: "Dengue Warning Signs",
-    image: denguePoster.url,
+    image: `${assetOrigin}${denguePoster.url}`,
     alt: "Educational poster about dengue warning signs",
   },
 ];
