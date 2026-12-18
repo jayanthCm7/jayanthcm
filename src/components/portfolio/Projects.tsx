@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Calculator, Github, ShieldCheck, TriangleAlert } from "lucide-react";
+import { ArrowUpRight, BookOpen, Calculator, ShieldCheck, TriangleAlert } from "lucide-react";
 
 import { featuredProject as p, handbookProject, otherProjects } from "@/content/site";
 import { spotlightHandler, useRipple, useTilt } from "@/hooks/use-motion";
@@ -93,9 +93,6 @@ export function Projects() {
                 <div className="mt-auto flex flex-wrap gap-3 pt-8">
                   <a href={p.live} target="_blank" rel="noopener noreferrer" onPointerDown={ripple} className="btn btn-primary group">
                     Open live <ArrowUpRight className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                  <a href={p.code} target="_blank" rel="noopener noreferrer" onPointerDown={ripple} className="btn btn-ghost">
-                    <Github /> Source
                   </a>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { site } from "@/content/site";
+import { getRequestOrigin } from "@/lib/origin.functions";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
@@ -25,12 +26,13 @@ const personLd = {
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Rajiv Gandhi University of Health Sciences" },
   knowsAbout: ["Primary care", "Clinical procedures", "AI in healthcare", "Digital health", "Web design"],
-  sameAs: [site.socials.linkedin, site.socials.github],
+  sameAs: [site.socials.linkedin],
   ...(site.siteUrl ? { url: site.siteUrl } : {}),
 };
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  loader: () => getRequestOrigin(),
+  head: ({ loaderData }) => ({
     meta: [
       { title },
       { name: "description", content: description },
@@ -40,6 +42,17 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      ...(loaderData
+        ? [
+            { property: "og:url", content: `${loaderData}/` },
+            { property: "og:image", content: `${loaderData}/images/opd-compass-share.png` },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+            { property: "og:image:alt", content: "OPD Compass clinical reference and draft prescription toolkit" },
+            { name: "twitter:image", content: `${loaderData}/images/opd-compass-share.png` },
+            { name: "twitter:image:alt", content: "OPD Compass clinical reference and draft prescription toolkit" },
+          ]
+        : [{ name: "robots", content: "noindex" }]),
     ],
     links: site.siteUrl ? [{ rel: "canonical", href: `${site.siteUrl}/` }] : [],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(personLd) }],

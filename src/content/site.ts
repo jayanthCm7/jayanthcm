@@ -2,19 +2,6 @@
  * Site content — edit text, links and projects here without touching components.
  * Anything written in [square brackets] is a placeholder for you to replace.
  */
-import opdCompassShot from "@/assets/opd-compass.png.asset.json";
-import antibioticsPoster from "@/assets/responsible-antibiotic-use-poster.png.asset.json";
-import paracetamolPoster from "@/assets/paracetamol-overdose-poster.png.asset.json";
-import hypertensionPoster from "@/assets/hypertension-awareness-poster.png.asset.json";
-import denguePoster from "@/assets/dengue-warning-signs-poster.png.asset.json";
-
-/**
- * Hosted assets live on Lovable's asset host. Prefixing them with this origin
- * keeps the OPD Compass screenshot and the medical writing posters reachable
- * when the same code is served from another domain (e.g. a Cloudflare Worker).
- */
-const assetOrigin = "https://jayanthcm.lovable.app";
-
 export const site = {
   name: "Dr Jayanth C M",
   firstName: "Jayanth",
@@ -36,7 +23,7 @@ export const site = {
   /** CV download. Put the PDF in public/ and set available: true. */
   cv: { url: "/Dr-Jayanth-CM-CV.pdf", available: false },
 
-  lastUpdated: "October 2026",
+  lastUpdated: "December 2026",
 
   contact: {
     emailHref: "mailto:jayanthcm.arpitha@gmail.com",
@@ -44,8 +31,7 @@ export const site = {
   },
 
   socials: {
-    linkedin: "https://linkedin.com/in/yourprofile", // [replace]
-    github: "https://github.com/yourusername", // [replace]
+    linkedin: "https://www.linkedin.com/in/jayanthcm777",
   },
 };
 
@@ -146,9 +132,8 @@ export const featuredProject = {
   name: "OPD Compass",
   subtitle: "Clinical Reference & Draft Prescription Toolkit",
   year: "2026",
-  live: "https://opdcompass.medtech.workers.dev",
-  code: "https://github.com/yourusername/opd-compass", // [replace]
-  image: `${assetOrigin}${opdCompassShot.url}`,
+  live: "https://opdcompass.medtech.workers.dev/",
+  image: "/images/opd-compass.png",
   description:
     "Browser-based OPD reference covering 64 cases (46 Medicine, 18 Obstetrics & Gynaecology) with diagnosis, investigations, treatment guidance, cautions and red-flag referral criteria.",
   stats: [
@@ -195,22 +180,22 @@ export const medicalWritingCopy = {
 export const medicalWritingProjects = [
   {
     title: "Antibiotics: Responsible Use",
-    image: `${assetOrigin}${antibioticsPoster.url}`,
+    image: "/images/responsible-antibiotic-use-poster.png",
     alt: "Educational poster about responsible antibiotic use",
   },
   {
     title: "Paracetamol Overdose: Medication Safety",
-    image: `${assetOrigin}${paracetamolPoster.url}`,
+    image: "/images/paracetamol-overdose-poster.png",
     alt: "Educational poster about paracetamol overdose and medication safety",
   },
   {
     title: "Hypertension Awareness",
-    image: `${assetOrigin}${hypertensionPoster.url}`,
+    image: "/images/hypertension-awareness-poster.png",
     alt: "Educational poster about hypertension awareness",
   },
   {
     title: "Dengue Warning Signs",
-    image: `${assetOrigin}${denguePoster.url}`,
+    image: "/images/dengue-warning-signs-poster.png",
     alt: "Educational poster about dengue warning signs",
   },
 ];
