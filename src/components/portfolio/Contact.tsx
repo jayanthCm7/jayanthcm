@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type FormEvent } from "react";
-import { Linkedin, Mail, Send } from "lucide-react";
+import { Github, Linkedin, Mail, Send } from "lucide-react";
 import { toast } from "sonner";
 
 import { contactCopy, site } from "@/content/site";
@@ -82,6 +82,9 @@ export function Contact() {
                   <span className="h-px w-6 bg-border" aria-hidden />
                   <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="icon-btn wiggle">
                     <Linkedin />
+                  </a>
+                  <a href={site.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="icon-btn wiggle">
+                    <Github />
                   </a>
                 </div>
               </div>

@@ -4,7 +4,3 @@
 - [x] Replace generic project art with a real portfolio website screenshot.
 - [x] Add a Medical Writing section and matching navigation link.
 - [x] Verify desktop/mobile rendering, run the routing test, and review build logs.
-- [x] Replace placeholder links with the real LinkedIn and OPD Compass addresses; remove unknown GitHub links.
-- [x] Self-host the five project images and add a 1200×630 social preview.
-- [x] Update the footer date to December 2026.
-- [x] Verify links, local images, share metadata, tests, and build output.

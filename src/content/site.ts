@@ -2,6 +2,12 @@
  * Site content — edit text, links and projects here without touching components.
  * Anything written in [square brackets] is a placeholder for you to replace.
  */
+import opdCompassShot from "@/assets/opd-compass.png.asset.json";
+import antibioticsPoster from "@/assets/responsible-antibiotic-use-poster.png.asset.json";
+import paracetamolPoster from "@/assets/paracetamol-overdose-poster.png.asset.json";
+import hypertensionPoster from "@/assets/hypertension-awareness-poster.png.asset.json";
+import denguePoster from "@/assets/dengue-warning-signs-poster.png.asset.json";
+
 export const site = {
   name: "Dr Jayanth C M",
   firstName: "Jayanth",
@@ -23,7 +29,7 @@ export const site = {
   /** CV download. Put the PDF in public/ and set available: true. */
   cv: { url: "/Dr-Jayanth-CM-CV.pdf", available: false },
 
-  lastUpdated: "December 2026",
+  lastUpdated: "October 2026",
 
   contact: {
     emailHref: "mailto:jayanthcm.arpitha@gmail.com",
@@ -31,7 +37,8 @@ export const site = {
   },
 
   socials: {
-    linkedin: "https://www.linkedin.com/in/jayanthcm777",
+    linkedin: "https://linkedin.com/in/yourprofile", // [replace]
+    github: "https://github.com/yourusername", // [replace]
   },
 };
 
@@ -132,8 +139,9 @@ export const featuredProject = {
   name: "OPD Compass",
   subtitle: "Clinical Reference & Draft Prescription Toolkit",
   year: "2026",
-  live: "https://opdcompass.medtech.workers.dev/",
-  image: "/images/opd-compass.png",
+  live: "https://opdcompass.medtech.workers.dev",
+  code: "https://github.com/yourusername/opd-compass", // [replace]
+  image: opdCompassShot.url,
   description:
     "Browser-based OPD reference covering 64 cases (46 Medicine, 18 Obstetrics & Gynaecology) with diagnosis, investigations, treatment guidance, cautions and red-flag referral criteria.",
   stats: [
@@ -180,22 +188,22 @@ export const medicalWritingCopy = {
 export const medicalWritingProjects = [
   {
     title: "Antibiotics: Responsible Use",
-    image: "/images/responsible-antibiotic-use-poster.png",
+    image: antibioticsPoster.url,
     alt: "Educational poster about responsible antibiotic use",
   },
   {
     title: "Paracetamol Overdose: Medication Safety",
-    image: "/images/paracetamol-overdose-poster.png",
+    image: paracetamolPoster.url,
     alt: "Educational poster about paracetamol overdose and medication safety",
   },
   {
     title: "Hypertension Awareness",
-    image: "/images/hypertension-awareness-poster.png",
+    image: hypertensionPoster.url,
     alt: "Educational poster about hypertension awareness",
   },
   {
     title: "Dengue Warning Signs",
-    image: "/images/dengue-warning-signs-poster.png",
+    image: denguePoster.url,
     alt: "Educational poster about dengue warning signs",
   },
 ];
