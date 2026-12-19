@@ -29,7 +29,7 @@ export const site = {
   /** CV download. Put the PDF in public/ and set available: true. */
   cv: { url: "/Dr-Jayanth-CM-CV.pdf", available: false },
 
-  lastUpdated: "October 2026",
+  lastUpdated: "December 2026",
 
   contact: {
     emailHref: "mailto:jayanthcm.arpitha@gmail.com",
@@ -257,7 +257,7 @@ export const education = [
   {
     degree: "12th",
     school: "Department of Pre-University Education, Karnataka",
-    period: "[Year]",
+    period: "[2019]",
     score: "94%",
   },
 ];
