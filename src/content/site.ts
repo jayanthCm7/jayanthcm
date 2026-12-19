@@ -37,8 +37,8 @@ export const site = {
   },
 
   socials: {
-    linkedin: "https://linkedin.com/in/yourprofile", // [replace]
-    github: "https://github.com/yourusername", // [replace]
+    linkedin: "https://www.linkedin.com/in/jayanthcm777",
+    github: "https://github.com/jayanthCm7",
   },
 };
 

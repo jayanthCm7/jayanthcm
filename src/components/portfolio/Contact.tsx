@@ -15,7 +15,7 @@ export function Contact() {
     <section id="contact" className="relative py-24 md:py-36">
       <Container>
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-border bg-card px-6 py-16 shadow-[var(--shadow-lift)] sm:px-12 md:py-24">
+          <div className="contact-panel relative isolate overflow-hidden rounded-[2rem] border border-border bg-card px-6 py-16 shadow-[var(--shadow-lift)] sm:px-12 md:py-24">
             <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
               <div className="bg-grid absolute inset-0" />
               <div className="absolute -left-20 -top-24 size-[28rem] animate-blob rounded-full bg-[var(--blob-1)] blur-[100px]" />
@@ -77,14 +77,14 @@ export function Contact() {
                   )}
                 </div>
 
-                <div className="mt-12 flex items-center gap-3">
+                <div className="mt-12 flex flex-wrap items-center gap-3">
                   <span className="eyebrow text-[0.65rem]">Elsewhere</span>
                   <span className="h-px w-6 bg-border" aria-hidden />
-                  <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="icon-btn wiggle">
-                    <Linkedin />
+                  <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="social-link wiggle">
+                    <Linkedin className="size-4" /> <span>LinkedIn</span>
                   </a>
-                  <a href={site.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="icon-btn wiggle">
-                    <Github />
+                  <a href={site.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="social-link wiggle">
+                    <Github className="size-4" /> <span>GitHub</span>
                   </a>
                 </div>
               </div>

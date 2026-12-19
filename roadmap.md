@@ -7,3 +7,6 @@
 - [x] Simplify employer names and update freelancing services.
 - [x] Make text-only design work compact and replace the large portrait area with a small identity seal.
 - [x] Verify the requested text and compact artwork on desktop and mobile.
+- [x] Replace contact profile placeholders with the owner's LinkedIn and GitHub URLs.
+- [x] Refine surfaces, section accents, navigation, and contact links with restrained premium motion.
+- [x] Verify desktop, mobile, light/dark appearance and reduced-motion styling.

@@ -50,7 +50,7 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <Reveal className={cn("max-w-2xl", className)}>
+    <Reveal className={cn("section-heading max-w-2xl", className)}>
       <div className="eyebrow flex items-center gap-3">
         <span className="text-brand">{index}</span>
         <span className="h-px w-8 bg-border" aria-hidden />

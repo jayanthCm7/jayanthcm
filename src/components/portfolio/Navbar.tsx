@@ -19,7 +19,7 @@ export function Navbar() {
       <nav
         aria-label="Primary"
         className={cn(
-          "relative flex w-full items-center justify-between gap-3 rounded-full border transition-all duration-700 ease-[var(--ease-out-expo)]",
+          "premium-nav relative flex w-full items-center justify-between gap-3 rounded-full border transition-all duration-700 ease-[var(--ease-out-expo)]",
           scrolled
             ? "glass max-w-[920px] border-border py-1.5 pl-2 pr-1.5 shadow-[var(--shadow-soft)]"
             : "max-w-[1100px] border-transparent py-3 pl-2 pr-2",
