@@ -90,6 +90,10 @@ export function Projects() {
                   ))}
                 </ul>
 
+                <div role="note" aria-label={p.warningTitle} className="mt-6 rounded-xl border-2 border-warm/60 bg-warm/[0.1] p-4 text-sm leading-relaxed text-foreground">
+                  <p className="mb-2 flex items-center gap-2 font-semibold"><TriangleAlert className="size-5 shrink-0 text-warm" aria-hidden />{p.warningTitle}</p>
+                  <p>{p.note}</p>
+                </div>
                 <div className="mt-auto flex flex-wrap gap-3 pt-8">
                   <a href={p.live} target="_blank" rel="noopener noreferrer" onPointerDown={ripple} className="btn btn-primary group">
                     Open live <ArrowUpRight className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -125,10 +129,6 @@ export function Projects() {
                   ))}
                 </div>
               </div>
-              <p className="flex items-start gap-2.5 rounded-xl border border-warm/30 bg-warm/[0.07] px-4 py-3 text-sm text-foreground/85 md:col-span-12">
-                <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warm" aria-hidden />
-                {p.note}
-              </p>
             </div>
           </article>
         </Reveal>

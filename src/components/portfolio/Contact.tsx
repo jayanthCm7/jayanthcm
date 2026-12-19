@@ -1,6 +1,5 @@
-import { useState, type CSSProperties, type FormEvent } from "react";
-import { Github, Linkedin, Mail, Send } from "lucide-react";
-import { toast } from "sonner";
+import { useState, type CSSProperties } from "react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 import { contactCopy, site } from "@/content/site";
 import { useMagnetic, useRipple } from "@/hooks/use-motion";
@@ -90,7 +89,20 @@ export function Contact() {
               </div>
 
               <div className="md:col-span-5">
-                <MessageForm />
+                <div className="glass min-w-0 rounded-3xl border border-border p-6 shadow-[var(--shadow-soft)]">
+                  <h3 className="text-xl font-semibold text-foreground">{contactCopy.directHeading}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{contactCopy.directText}</p>
+                  <div className="mt-6 space-y-5">
+                    <div>
+                      <p className="eyebrow text-[0.65rem]">Email</p>
+                      <a href={site.contact.emailHref} className="mt-2 block break-all text-base font-medium text-brand underline underline-offset-4">{site.contact.emailHref.slice(7)}</a>
+                    </div>
+                    <div>
+                      <p className="eyebrow text-[0.65rem]">WhatsApp</p>
+                      <a href={site.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-2 block text-base font-medium text-brand underline underline-offset-4">{site.contact.phoneDisplay}</a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -100,54 +112,3 @@ export function Contact() {
   );
 }
 
-/** Mailto-fallback form with a honeypot field. No data is sent to any server. */
-function MessageForm() {
-  const ripple = useRipple();
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    if (String(data.get("company") ?? "").trim()) return; // honeypot tripped
-    const name = String(data.get("name") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    if (!name || !message) {
-      toast.error("Please add your name and a short message.");
-      return;
-    }
-    const subject = encodeURIComponent(`Hello from ${name}`);
-    const body = encodeURIComponent(message);
-    window.location.href = `${site.contact.emailHref}?subject=${subject}&body=${body}`;
-    toast.success("Your email app is opening — just hit send. Thank you!");
-    e.currentTarget.reset();
-  }
-
-  const field =
-    "w-full rounded-xl border border-input bg-background/70 px-4 py-3 text-[0.95rem] text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15";
-
-  return (
-    <form onSubmit={onSubmit} className="glass rounded-3xl border border-border p-6 shadow-[var(--shadow-soft)]" noValidate>
-      <div className="eyebrow text-[0.65rem]">Or write a note</div>
-      <div className="mt-5 space-y-3">
-        <label className="block">
-          <span className="sr-only">Your name</span>
-          <input name="name" autoComplete="name" required maxLength={80} placeholder="Your name" className={field} />
-        </label>
-        <label className="block">
-          <span className="sr-only">Message</span>
-          <textarea name="message" required rows={4} maxLength={1500} placeholder="What's on your mind?" className={`${field} resize-none`} />
-        </label>
-        {/* Honeypot — hidden from people, tempting for bots */}
-        <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
-          <label>
-            Company
-            <input name="company" tabIndex={-1} autoComplete="off" />
-          </label>
-        </div>
-      </div>
-      <button type="submit" onPointerDown={ripple} className="btn btn-primary mt-4 w-full">
-        Send message <Send />
-      </button>
-      <p className="mt-3 text-center text-xs text-muted-foreground">Opens your email app. Nothing is stored on this site.</p>
-    </form>
-  );
-}

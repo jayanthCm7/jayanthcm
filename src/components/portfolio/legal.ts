@@ -4,7 +4,7 @@ export const legal = {
     title: "Privacy Policy",
     body: [
       "This website does not collect, store or sell personal data. There are no accounts, no cookies used for tracking and no third-party analytics or advertising scripts.",
-      "If you use the contact form, it simply opens your own email app with your message pre-filled. Nothing is sent to or stored on this website. Information you choose to send by email or WhatsApp is used only to reply to you and is never shared.",
+      "The contact section displays email and WhatsApp links. It does not submit or store messages on this website. You choose what information to send through your email service or WhatsApp.",
       "If privacy-friendly analytics (such as Plausible or Umami) are added in future, this policy will be updated to say so.",
     ],
   },
@@ -20,7 +20,7 @@ export const legal = {
     title: "Medical Disclaimer",
     body: [
       "Nothing on this website is medical advice. It does not create a doctor–patient relationship.",
-      "Clinical tools and references shown here (including OPD Compass) are educational resources intended for registered medical practitioners. They do not replace clinical judgement, local protocols or current guidelines. Always verify doses and recommendations independently.",
+      "Clinical tools and references shown here (including OPD Compass) are educational resources intended for registered medical practitioners, not direct patient use. They are not clinically validated. Independently verify draft prescriptions, calculator results, doses, units, contraindications and recommendations against current local guidelines before any patient-care decision. They do not replace clinical judgement.",
       "If you are unwell or think you may have a medical emergency, contact your doctor or local emergency services immediately.",
     ],
   },

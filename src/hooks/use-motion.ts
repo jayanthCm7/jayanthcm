@@ -172,16 +172,12 @@ export function useRipple() {
 }
 
 /** Typewriter that cycles through words. */
-export function useTypewriter(words: readonly string[], { type = 70, erase = 35, hold = 1700 } = {}) {
+export function useTypewriter(words: readonly string[], { type = 70, erase = 35, hold = 1700, paused = false } = {}) {
   const [text, setText] = useState(words[0] ?? "");
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      let i = 0;
-      const id = window.setInterval(() => {
-        i = (i + 1) % words.length;
-        setText(words[i] ?? "");
-      }, 2600);
-      return () => window.clearInterval(id);
+    if (paused || prefersReducedMotion() || words.length === 0) {
+      setText(words[0] ?? "");
+      return;
     }
     let wordIndex = 0;
     let charIndex = words[0]?.length ?? 0;
@@ -213,6 +209,6 @@ export function useTypewriter(words: readonly string[], { type = 70, erase = 35,
     deleting = true;
     timer = window.setTimeout(tick, hold);
     return () => window.clearTimeout(timer);
-  }, [words, type, erase, hold]);
+  }, [words, type, erase, hold, paused]);
   return text;
 }

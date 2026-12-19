@@ -1,12 +1,8 @@
-import type { CSSProperties } from "react";
-
 import { about } from "@/content/site";
 import { spotlightHandler } from "@/hooks/use-motion";
 import { Container, NamedIcon, Reveal, SectionHeader } from "./primitives";
 
 export function About() {
-  const loop = [...about.interests, ...about.interests, ...about.interests, ...about.interests];
-
   return (
     <section id="about" className="relative py-24 md:py-36">
       <Container>
@@ -52,21 +48,19 @@ export function About() {
 
       <Reveal className="mt-20" delay={100}>
         <div className="eyebrow mb-5 text-center">Interests</div>
-        <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-          <ul className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]" aria-label="Interests">
-            {loop.map((tag, i) => (
+        <Container>
+          <ul className="flex flex-wrap justify-center gap-3" aria-label="Interests">
+            {about.interests.map((tag) => (
               <li
-                key={`${tag}-${i}`}
-                aria-hidden={i >= about.interests.length ? true : undefined}
+                key={tag}
                 className="chip px-5 py-2.5 text-base"
-                style={{ "--d": `${i * 40}ms` } as CSSProperties}
               >
                 <span className="size-1.5 rounded-full bg-gradient-to-r from-brand to-brand-2" aria-hidden />
                 {tag}
               </li>
             ))}
           </ul>
-        </div>
+        </Container>
       </Reveal>
     </section>
   );
