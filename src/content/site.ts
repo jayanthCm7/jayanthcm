@@ -135,7 +135,7 @@ export const featuredProject = {
   subtitle: "Clinical Reference & Draft Prescription Toolkit",
   year: "2026",
   live: "https://opdcompass.medtech.workers.dev",
-  code: "https://github.com/yourusername/opd-compass", // [replace]
+  code: "https://github.com/jayanthCm7/opdcompass",
   image: "/images/opd-compass.png",
   description:
     "Browser-based OPD reference covering 64 cases (46 Medicine, 18 Obstetrics & Gynaecology) with diagnosis, investigations, treatment guidance, cautions and red-flag referral criteria.",
