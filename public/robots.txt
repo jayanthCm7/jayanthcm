@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml   [replace and uncomment once published]
+Sitemap: https://jayanthcm.lovable.app/sitemap.xml
