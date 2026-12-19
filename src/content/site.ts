@@ -2,11 +2,6 @@
  * Site content — edit text, links and projects here without touching components.
  * Anything written in [square brackets] is a placeholder for you to replace.
  */
-import opdCompassShot from "@/assets/opd-compass.png.asset.json";
-import antibioticsPoster from "@/assets/responsible-antibiotic-use-poster.png.asset.json";
-import paracetamolPoster from "@/assets/paracetamol-overdose-poster.png.asset.json";
-import hypertensionPoster from "@/assets/hypertension-awareness-poster.png.asset.json";
-import denguePoster from "@/assets/dengue-warning-signs-poster.png.asset.json";
 
 export const site = {
   name: "Dr Jayanth C M",
@@ -141,7 +136,7 @@ export const featuredProject = {
   year: "2026",
   live: "https://opdcompass.medtech.workers.dev",
   code: "https://github.com/yourusername/opd-compass", // [replace]
-  image: opdCompassShot.url,
+  image: "/images/opd-compass.png",
   description:
     "Browser-based OPD reference covering 64 cases (46 Medicine, 18 Obstetrics & Gynaecology) with diagnosis, investigations, treatment guidance, cautions and red-flag referral criteria.",
   stats: [
@@ -188,22 +183,22 @@ export const medicalWritingCopy = {
 export const medicalWritingProjects = [
   {
     title: "Antibiotics: Responsible Use",
-    image: antibioticsPoster.url,
+    image: "/images/responsible-antibiotic-use-poster.png",
     alt: "Educational poster about responsible antibiotic use",
   },
   {
     title: "Paracetamol Overdose: Medication Safety",
-    image: paracetamolPoster.url,
+    image: "/images/paracetamol-overdose-poster.png",
     alt: "Educational poster about paracetamol overdose and medication safety",
   },
   {
     title: "Hypertension Awareness",
-    image: hypertensionPoster.url,
+    image: "/images/hypertension-awareness-poster.png",
     alt: "Educational poster about hypertension awareness",
   },
   {
     title: "Dengue Warning Signs",
-    image: denguePoster.url,
+    image: "/images/dengue-warning-signs-poster.png",
     alt: "Educational poster about dengue warning signs",
   },
 ];
