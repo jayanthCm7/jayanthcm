@@ -82,7 +82,9 @@ export function Contact() {
                   <div className="mt-6 space-y-5">
                     <div>
                       <p className="eyebrow text-[0.65rem]">Email</p>
-                      <a href={site.contact.emailHref} className="mt-2 block break-all text-base font-medium text-brand underline underline-offset-4">{site.contact.emailHref.slice(7)}</a>
+                      <a href={site.contact.emailHref} aria-label="Email me" title="Send me an email" onPointerDown={ripple} className="icon-btn wiggle mt-3 size-16 bg-card text-brand shadow-[var(--shadow-lift)]">
+                        <Mail className="!size-6" aria-hidden />
+                      </a>
                     </div>
                   </div>
                 </div>

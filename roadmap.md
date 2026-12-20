@@ -10,8 +10,9 @@
 - [x] Replace contact profile placeholders with the owner's LinkedIn and GitHub URLs.
 - [x] Refine surfaces, section accents, navigation, and contact links with restrained premium motion.
 - [x] Verify desktop, mobile, light/dark appearance and reduced-motion styling.
-- [x] Show interests once and use a single stable role without a pause control.
+- [x] Show interests once and restore changing roles without a separate pause control.
 - [x] Show corrected email, LinkedIn and GitHub without WhatsApp or phone details.
 - [x] Keep the OPD Compass clinical verification warning compact and short.
 - [x] Add Karnataka to employer labels and update logo/poster designing wording.
 - [x] Verify the latest requested changes on phone and desktop.
+- [x] Verify restored role animation and icon-only email contact on phone and desktop.

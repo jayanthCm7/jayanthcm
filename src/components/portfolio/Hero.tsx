@@ -1,13 +1,15 @@
-import { type CSSProperties, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Download, MapPin, Sparkles } from "lucide-react";
 
 import { site } from "@/content/site";
-import { useMagnetic, useRipple } from "@/hooks/use-motion";
+import { useMagnetic, useRipple, useTypewriter } from "@/hooks/use-motion";
 import { Container } from "./primitives";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export function Hero() {
+  const [typingPaused, setTypingPaused] = useState(false);
+  const word = useTypewriter(site.roles, { paused: typingPaused });
   const magnetic = useMagnetic<HTMLAnchorElement>(0.25);
   const ripple = useRipple();
 
@@ -34,7 +36,17 @@ export function Hero() {
 
           <p className="load-up mt-6 flex min-h-[2.25rem] flex-wrap items-baseline gap-x-2 text-xl font-medium text-foreground md:text-2xl" style={d(160)}>
             <span className="text-muted-foreground">I'm a</span>
-            <span>{site.roles[0]}</span>
+            <button
+              type="button"
+              onClick={() => setTypingPaused((value) => !value)}
+              aria-label={typingPaused ? "Play role animation" : "Pause role animation"}
+              title={typingPaused ? "Click to play" : "Click to pause"}
+              className="relative cursor-pointer rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            >
+              <span aria-hidden>{word}</span>
+              <span className="sr-only">{site.roles.join(", ")}</span>
+              <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[0.15em] animate-[caret_1s_steps(1)_infinite] bg-brand" aria-hidden />
+            </button>
           </p>
 
           <p className="load-up mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground" style={d(240)}>

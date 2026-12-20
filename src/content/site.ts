@@ -263,7 +263,7 @@ export const languages = ["English", "Kannada", "Hindi"];
 
 export const contactCopy = {
   directHeading: "Reach me directly",
-  directText: "Copy my email address into your preferred email service to get in touch.",
+  directText: "Tap the email icon to send me a message.",
   heading: "Say Hello",
   text: "Great ideas start with a conversation. Whether you have a project in mind, an opportunity to collaborate, or simply want to say hello, I'd love to hear from you. Drop me a message, and I'll get back to you as soon as I can.",
 };
