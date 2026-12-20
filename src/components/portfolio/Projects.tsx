@@ -90,8 +90,8 @@ export function Projects() {
                   ))}
                 </ul>
 
-                <div role="note" aria-label={p.warningTitle} className="mt-6 rounded-xl border-2 border-warm/60 bg-warm/[0.1] p-4 text-sm leading-relaxed text-foreground">
-                  <p className="mb-2 flex items-center gap-2 font-semibold"><TriangleAlert className="size-5 shrink-0 text-warm" aria-hidden />{p.warningTitle}</p>
+                <div role="note" aria-label={p.warningTitle} className="mt-5 rounded-lg border border-warm/30 bg-warm/[0.04] px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mb-1 flex items-center gap-1.5 font-medium text-foreground"><TriangleAlert className="size-3.5 shrink-0 text-warm" aria-hidden />{p.warningTitle}</p>
                   <p>{p.note}</p>
                 </div>
                 <div className="mt-auto flex flex-wrap gap-3 pt-8">

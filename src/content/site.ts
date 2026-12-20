@@ -27,9 +27,7 @@ export const site = {
   lastUpdated: "December 2026",
 
   contact: {
-    emailHref: "mailto:jayantsm.arpita@gmail.com",
-    whatsappHref: "https://wa.me/917483122714?text=Hello%20Dr%20Jayanth",
-    phoneDisplay: "+91 74831 22714",
+    emailHref: "mailto:Jayanthcm.arpitha@gmail.com",
   },
 
   socials: {
@@ -84,7 +82,7 @@ export const about = {
 export const experience = [
   {
     role: "Medical Officer",
-    org: "Primary Health Centre (PHC)",
+    org: "Primary Health Centre (PHC), Karnataka",
     period: "June 2026 – Present",
     current: true,
     points: [
@@ -96,7 +94,7 @@ export const experience = [
   },
   {
     role: "Medical Intern",
-    org: "Government Hospital",
+    org: "Government Hospital, Karnataka",
     period: "2025 – 2026",
     points: [
       "Patient evaluation, ward management, emergency care, minor procedures, documentation",
@@ -127,7 +125,7 @@ export const experience = [
     org: "Independent",
     period: "2021 – Present",
     current: true,
-    points: ["Logo and poster design", "Website designing", "Medical writing"],
+    points: ["Logo and poster designing", "Website designing", "Medical writing"],
   },
 ];
 
@@ -162,7 +160,7 @@ export const featuredProject = {
   ],
   tech: ["HTML", "Tailwind CSS", "JavaScript", "Wikimedia Commons API", "Cloudflare Workers"],
   warningTitle: "Clinical safety warning",
-  note: "Educational reference only; not clinically validated. For registered medical practitioners, not direct patient use. Do not use draft prescriptions or calculator results for patient care without independent verification of the diagnosis, dose, units, contraindications and current local guidelines. This includes the paediatric paracetamol calculator. Not a substitute for clinical judgement.",
+   note: "Educational only; not clinically validated or for direct patient use. Clinicians must independently verify prescriptions and calculator doses against current guidelines before use.",
 };
 
 export const otherProjects = [
@@ -265,7 +263,7 @@ export const languages = ["English", "Kannada", "Hindi"];
 
 export const contactCopy = {
   directHeading: "Reach me directly",
-  directText: "Copy my email address into any email service, or contact me on WhatsApp. You do not need a configured email app to use WhatsApp.",
+  directText: "Copy my email address into your preferred email service to get in touch.",
   heading: "Say Hello",
   text: "Great ideas start with a conversation. Whether you have a project in mind, an opportunity to collaborate, or simply want to say hello, I'd love to hear from you. Drop me a message, and I'll get back to you as soon as I can.",
 };

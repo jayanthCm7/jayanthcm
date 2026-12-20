@@ -4,7 +4,7 @@ export const legal = {
     title: "Privacy Policy",
     body: [
       "This website does not collect, store or sell personal data. There are no accounts, no cookies used for tracking and no third-party analytics or advertising scripts.",
-      "The contact section displays email and WhatsApp links. It does not submit or store messages on this website. You choose what information to send through your email service or WhatsApp.",
+      "The contact section displays an email link. It does not submit or store messages on this website. You choose what information to send through your email service.",
       "If privacy-friendly analytics (such as Plausible or Umami) are added in future, this policy will be updated to say so.",
     ],
   },

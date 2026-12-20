@@ -1,15 +1,13 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Download, MapPin, Sparkles } from "lucide-react";
 
 import { site } from "@/content/site";
-import { useMagnetic, useRipple, useTypewriter } from "@/hooks/use-motion";
+import { useMagnetic, useRipple } from "@/hooks/use-motion";
 import { Container } from "./primitives";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export function Hero() {
-  const [typingPaused, setTypingPaused] = useState(false);
-  const word = useTypewriter(site.roles, { paused: typingPaused });
   const magnetic = useMagnetic<HTMLAnchorElement>(0.25);
   const ripple = useRipple();
 
@@ -34,17 +32,10 @@ export function Hero() {
             <span className="font-accent text-gradient pr-2 text-[1.08em] tracking-[-0.02em]">C M</span>
           </h1>
 
-          <p aria-label={`I'm a ${site.roles.join(", ")}`} className="load-up mt-6 flex min-h-[2.25rem] flex-wrap items-baseline gap-x-2 text-xl font-medium text-foreground md:text-2xl" style={d(160)}>
+          <p className="load-up mt-6 flex min-h-[2.25rem] flex-wrap items-baseline gap-x-2 text-xl font-medium text-foreground md:text-2xl" style={d(160)}>
             <span className="text-muted-foreground">I'm a</span>
-            <span className="relative">
-              <span aria-hidden>{word}</span>
-              <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[0.15em] animate-[caret_1s_steps(1)_infinite] bg-brand" aria-hidden />
-            </span>
+            <span>{site.roles[0]}</span>
           </p>
-
-          <button type="button" className="mt-2 text-xs text-muted-foreground underline underline-offset-4" onClick={() => setTypingPaused((value) => !value)}>
-            {typingPaused ? "Play role animation" : "Pause role animation"}
-          </button>
 
           <p className="load-up mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground" style={d(240)}>
             {site.positioning}

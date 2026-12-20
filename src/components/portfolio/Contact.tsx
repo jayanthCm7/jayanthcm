@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail } from "lucide-react";
 
 import { contactCopy, site } from "@/content/site";
 import { useMagnetic, useRipple } from "@/hooks/use-motion";
-import { Container, Reveal, WhatsAppIcon } from "./primitives";
+import { Container, Reveal } from "./primitives";
 
 export function Contact() {
   const [revealed, setRevealed] = useState(false);
@@ -59,19 +59,6 @@ export function Contact() {
                       >
                         <Mail className="!size-6" />
                       </a>
-                      <a
-                        href={site.contact.whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Message on WhatsApp"
-                        className="icon-btn wiggle spring-in size-16 bg-card shadow-[var(--shadow-lift)] hover:!text-success"
-                        style={{ "--d": "120ms" } as CSSProperties}
-                      >
-                        <WhatsAppIcon className="!size-6" />
-                      </a>
-                      <span className="spring-in font-accent text-xl text-muted-foreground" style={{ "--d": "240ms" } as CSSProperties}>
-                        pick one →
-                      </span>
                     </div>
                   )}
                 </div>
@@ -96,10 +83,6 @@ export function Contact() {
                     <div>
                       <p className="eyebrow text-[0.65rem]">Email</p>
                       <a href={site.contact.emailHref} className="mt-2 block break-all text-base font-medium text-brand underline underline-offset-4">{site.contact.emailHref.slice(7)}</a>
-                    </div>
-                    <div>
-                      <p className="eyebrow text-[0.65rem]">WhatsApp</p>
-                      <a href={site.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-2 block text-base font-medium text-brand underline underline-offset-4">{site.contact.phoneDisplay}</a>
                     </div>
                   </div>
                 </div>

@@ -10,8 +10,8 @@
 - [x] Replace contact profile placeholders with the owner's LinkedIn and GitHub URLs.
 - [x] Refine surfaces, section accents, navigation, and contact links with restrained premium motion.
 - [x] Verify desktop, mobile, light/dark appearance and reduced-motion styling.
-- [ ] Show interests once and verify role text on a phone.
-- [ ] Replace the email-app-only form with visible contact options using jayantsm.arpita@gmail.com.
-- [ ] Add prominent clinical verification warnings beside OPD Compass links.
-- [ ] Add clinical sources and last-checked date after the owner supplies them.
-- [ ] Add registration details only if the owner chooses to publish them.
+- [x] Show interests once and use a single stable role without a pause control.
+- [x] Show corrected email, LinkedIn and GitHub without WhatsApp or phone details.
+- [x] Keep the OPD Compass clinical verification warning compact and short.
+- [x] Add Karnataka to employer labels and update logo/poster designing wording.
+- [x] Verify the latest requested changes on phone and desktop.
